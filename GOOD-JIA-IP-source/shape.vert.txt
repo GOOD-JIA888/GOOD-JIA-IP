@@ -1,0 +1,26 @@
+#version 300 es
+precision highp float;
+uniform vec2 rot;
+out vec3 norm,pos;
+out vec2 uv;
+mat2 spin(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
+vec3 knot(float u){
+ return vec3(1.18*sin(u)+2.*sin(2.*u),1.18*cos(u)-2.*cos(2.*u),-1.16*sin(3.*u));}
+vec3 surface(float u,float v){
+ vec3 p=knot(u), t=normalize(knot(u+.001)-knot(u-.001)),b=normalize(cross(t,vec3(0,0,1))),n=cross(t,b);
+ vec2 q=vec2(cos(v),sin(v));
+ q*=.84*(1.-.072*cos(4.*v));
+ q=spin(1.5*u+.6)*q;
+ p+=b*q.x+n*q.y;
+ p.xy=spin(.38)*p.xy;p.yz=spin(-.32+rot.y)*p.yz;p.xz=spin(.08+rot.x)*p.xz;
+ return p;
+}
+void main(){
+ int i=gl_VertexID/129,j=gl_VertexID%129;
+ uv=vec2(float(i)/384.,float(j)/128.);
+ float u=uv.x*6.2831853,v=uv.y*6.2831853;
+ pos=surface(u,v);
+ vec3 a=surface(u+.004,v)-surface(u-.004,v),b=surface(u,v+.004)-surface(u,v-.004);
+ norm=normalize(cross(a,b));
+ gl_Position=vec4(pos.x/4.7,(pos.y-.18)/4.7,-pos.z*.15,1.);
+}

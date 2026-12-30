@@ -1,0 +1,440 @@
+.dao-logo {
+  display: flex;
+  position: relative;
+  align-items: center;
+  gap: 8px;
+  --cut: var(--bg);
+}
+.wake-dao {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  margin-left: -4px;
+}
+.wake-dao .gj {
+  width: 34px;
+  height: 34px;
+}
+.gj .crown {
+  transform-origin: 50% 28%;
+  transition: transform 0.32s var(--snap);
+}
+.dao-logo[data-lit="true"] .crown {
+  transform: translateY(-7px) rotate(9deg);
+}
+.dao-logo[data-lit="true"] .lids,
+.cursor.visible .lids {
+  opacity: 0;
+}
+.dao-logo[data-lit="true"] .pupils,
+.cursor.visible .pupils {
+  opacity: 1;
+}
+.dao-logo .call {
+  position: absolute;
+  top: 50%;
+  left: 52px;
+  translate: 0 -50%;
+  font:
+    italic 24px/0.95 "Instrument Serif",
+    serif;
+  letter-spacing: -0.015em;
+  color: var(--accent);
+  pointer-events: none;
+  white-space: nowrap;
+}
+html[lang="zh"] .dao-logo .call {
+  font: 600 18px/1 serif;
+  letter-spacing: 0.075em;
+}
+.dao-logo[data-lit="true"] .logo span {
+  opacity: 0;
+}
+.dao-logo .logo:focus-visible span,
+.dao-logo .logo:hover span {
+  opacity: 1;
+}
+.dao-logo:has(.logo:is(:hover, :focus-visible)) .call {
+  visibility: hidden;
+}
+.rays {
+  position: absolute;
+  inset: -14px;
+  background: repeating-conic-gradient(
+    var(--accent) 0deg 2deg,
+    transparent 3deg 30deg
+  );
+  mask: radial-gradient(
+    closest-side,
+    transparent 65%,
+    black 68%,
+    black 80%,
+    transparent 95%
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+.hero.opening .nameplate .period {
+  vertical-align: baseline;
+  margin: 0 0 0 0.11em;
+  display: inline-grid;
+  place-items: center;
+  width: 0.33em;
+  height: 0.33em;
+  line-height: 1;
+  letter-spacing: 0;
+  transform: rotate(-6deg);
+}
+.nameplate .period:after {
+  inset: -0.12em;
+}
+.nameplate .period .yuan {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 0;
+  background: #be4027;
+  color: #fff1d2;
+  font: 700 0.25em/1 serif;
+  border-radius: 8%;
+  box-shadow: inset 0 0 0 1px #dc6549;
+}
+.nameplate .period:before {
+  content: "";
+  height: 0.33em;
+  width: 0;
+}
+.nameplate .eye:before {
+  content: "";
+  position: absolute;
+  width: 0.23em;
+  height: 0.102em;
+  left: 54%;
+  top: 49%;
+  translate: -50% -50%;
+  border-bottom: 0.026em solid currentColor;
+  border-radius: 50%;
+  opacity: 0.8;
+}
+.nameplate:has(.period:is(:hover, :focus-visible)) .eye:before,
+.nameplate[data-awake="true"] .eye:before {
+  opacity: 0;
+}
+.nameplate:has(.period:focus-visible) .eye:after {
+  scale: 0.8;
+}
+.nameplate .period:focus-visible {
+  outline-offset: 4px;
+}
+.hero.opening .nameplate .name-dash {
+  width: 1.17em;
+}
+.project-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.52em;
+  font:
+    500 0.8125rem/1.35 var(--font-geist-mono),
+    monospace;
+  color: var(--accent);
+  white-space: nowrap;
+  letter-spacing: 0.015em;
+}
+.project-code svg {
+  width: 1.32em;
+  height: 1.1em;
+}
+.card .project-code {
+  vertical-align: top;
+  margin: 0.45em 0 0 0.52em;
+  font-size: 0.75rem;
+}
+.edition {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-right: 8px;
+}
+.edition > button {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 6px;
+}
+.edition > button:is(:hover, :focus-visible, [aria-expanded="true"]) svg {
+  transform: rotate(90deg);
+}
+.edition svg {
+  transition: transform 0.35s var(--snap);
+}
+.incantation:not([hidden]) {
+  position: absolute;
+  top: 100%;
+  right: -6px;
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  gap: 6px 18px;
+  width: min(302px, 72vw);
+  align-items: center;
+  padding: 24px 20px;
+  background: #f4e5c3;
+  color: #2d211a;
+  box-shadow: 0 9px 36px #0003;
+  font:
+    400 16px/1.25 var(--font-geist-sans),
+    sans-serif;
+  text-transform: none;
+  letter-spacing: -0.012em;
+  white-space: normal;
+  pointer-events: auto;
+  text-wrap: balance;
+}
+.incantation svg {
+  grid-row: 1/3;
+  color: #b7371f;
+  width: 100%;
+}
+.incantation strong {
+  font:
+    italic 28px/1 "Instrument Serif",
+    serif;
+}
+.cursor {
+  --cut: var(--accent);
+  color: var(--bg);
+  padding: 10px 0 0;
+  font-size: 12px;
+}
+.cursor .gj {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 1px;
+}
+.cursor:after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px dashed;
+  border-radius: 50%;
+  opacity: 0.45;
+}
+.dao-loader {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  display: grid;
+  width: 92px;
+  height: 92px;
+  place-items: center;
+  color: var(--accent);
+  pointer-events: none;
+  --cut: var(--bg);
+}
+.dao-loader .gj {
+  width: 53%;
+  height: auto;
+}
+.dao-loader svg + svg {
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.dao-loader span {
+  position: absolute;
+  top: 100%;
+  font: 500 14px/2.4 var(--font-geist-mono);
+}
+.sign-off {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.draw-lot {
+  display: block;
+  color: var(--accent);
+  width: clamp(128px, 14vw, 255px);
+  flex: none;
+}
+.dao-seal {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.dao-seal .rim {
+  transform-origin: 80px 80px;
+  transition: rotate 0.8s var(--ease);
+}
+.draw-lot:is(:hover, :focus-visible) .rim {
+  rotate: -24deg;
+}
+.draw-lot:is(:hover, :focus-visible) {
+  color: #d65837;
+}
+.wrap:has(.contact) .sign-off {
+  justify-content: center;
+}
+.wrap:has(.contact) .draw-lot {
+  width: 130px;
+}
+.fortune {
+  margin: auto;
+  background: transparent;
+  max-height: 94dvh;
+  width: min(87vw, 402px, 54dvh);
+  padding: 0;
+  overflow: auto;
+}
+.fortune::backdrop {
+  background: #100c09c9;
+  backdrop-filter: blur(6px);
+}
+.fortune > div {
+  position: relative;
+  background: #f6e7c5;
+  color: #271c16;
+}
+.fortune svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.fortune .fold {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  font-size: 26px;
+}
+.fortune .fold:is(:hover, :focus-visible) {
+  color: #bd3821;
+}
+.fortune .lot-actions {
+  display: flex;
+  justify-content: space-evenly;
+  background: #231c15;
+  color: #fff1d2;
+}
+.lot-actions button {
+  font-size: 15px;
+  min-height: 50px;
+  width: 50%;
+}
+.lot-actions button:is(:hover, :focus-visible) {
+  color: #efc27c;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rays {
+    animation: dao-flash 0.74s ease-out;
+  }
+  .dao-loader .gj > path,
+  .wake-dao:is(:hover, :focus-visible) .gj > path {
+    stroke-dasharray: 1;
+    animation: draw-gj .62s var(--ease);
+  }
+  .cursor.visible:after {
+    animation: dao-spin 18s linear infinite;
+  }
+  .incantation svg path {
+    stroke-dasharray: 1;
+    animation: draw-gj 0.9s ease-out;
+  }
+  .incantation:not([hidden]),
+  .fortune[open] svg {
+    animation: unfold 0.42s var(--ease);
+  }
+  .nameplate[data-awake="true"] .yuan {
+    animation: stamp 0.35s var(--ease);
+  }
+}
+@keyframes dao-flash {
+  0% {
+    scale: 0.65;
+    opacity: 0;
+  }
+  28% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.22;
+    rotate: 15deg;
+  }
+}
+@keyframes dao-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes unfold {
+  from {
+    opacity: 0.1;
+    clip-path: inset(0 0 86%);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+@media (max-width: 650px) {
+  .dao-logo {
+    gap: 3px;
+  }
+  .dao-logo .gj {
+    width: 29px;
+    height: 29px;
+  }
+  .dao-logo .call {
+    left: 46px;
+    font-size: 20px;
+  }
+  .hero.opening .nameplate .name-dash {
+    width: 0.47em;
+  }
+  .hero.opening .nameplate .period {
+    width: 0.45em;
+    height: 0.45em;
+    margin-left: 0.07em;
+    vertical-align: 0.01em;
+  }
+  .nameplate .period .yuan {
+    font-size: 0.34em;
+  }
+  .nameplate .period:before {
+    height: 0.45em;
+  }
+  .card .project-code {
+    margin-top: 0.28em;
+  }
+  .incantation:not([hidden]) {
+    right: -60px;
+  }
+  .draw-lot {
+    width: 23vw;
+  }
+  .sign-off a.big {
+    font-size: 16vw;
+  }
+  .fortune {
+    width: min(86vw, 52dvh);
+  }
+}
+@media (max-width: 365px) {
+  header .tools {
+    gap: 8px;
+  }
+  header .dao-logo .logo {
+    font-size: 16px;
+  }
+  .dao-logo .call {
+    font-size: 17px;
+  }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  .fortune {
+    width: 270px;
+  }
+}

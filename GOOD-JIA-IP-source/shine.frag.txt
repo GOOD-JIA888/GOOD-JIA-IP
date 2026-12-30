@@ -1,0 +1,27 @@
+#version 300 es
+precision highp float;
+in vec3 norm,pos;
+in vec2 uv;
+uniform vec2 light;
+out vec4 color;
+float band(float d,float w,float s){return 1.-smoothstep(w,w+s,abs(d));}
+void main(){
+ vec3 n=normalize(norm); if(n.z<0.) n=-n;
+ vec3 r=reflect(normalize(vec3(.034*pos.xy,-1)),n);
+ float h=r.y+.28*r.x-.16*r.z+light.y*.24;
+ float x=r.x-.24*r.y+light.x*.26;
+ float lum=.06+.22*smoothstep(-.7,.8,h)+.14*n.z;
+ lum+=.68*band(h-.55,.05,.45)+.58*band(h+.72,.025,.21)+.42*band(x-.76,.018,.22);
+ lum+=.36*band(x+.65,.012,.15)+.28*band(h-.18,.007,.04);
+ lum*=1.-.84*band(h+.21,.08,.16);
+ lum*=1.-.78*band(x+.31,.04,.19);
+ lum+=.32*pow(1.-n.z,3.);
+ lum*=.56+.44*smoothstep(-2.,1.4,pos.z);
+ float cut=abs(fract(uv.y*4.+.07)-.5);
+ float width=max(fwidth(uv.y)*4.,.002);
+ lum*=1.-.86*band(cut,.003,width*.76);
+ lum+=.25*band(cut-.012,.001,width*.55);
+ float grain=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);
+ lum+=.04*(grain-.5)+.025*sin(uv.y*3900.)*(1.-smoothstep(.0003,.0016,fwidth(uv.y)));
+ color=vec4(vec3(.946,.971,1.)*lum,1.);
+}

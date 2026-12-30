@@ -1,0 +1,44 @@
+.frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  color: var(--subtle);
+  font: 11px var(--font-geist-mono);
+}
+.frame canvas {
+  cursor: grab;
+}
+.frame canvas:active {
+  cursor: grabbing;
+}
+.deck {
+  position: absolute;
+  top: 5%;
+  right: 0;
+  text-align: right;
+}
+.deck summary {
+  cursor: pointer;
+  list-style: none;
+  letter-spacing: 0.12em;
+  padding: 10px 0;
+}
+.deck summary:hover,
+.deck button:hover,
+.deck button[aria-pressed="true"] {
+  color: var(--ink);
+}
+.bar,
+.tools {
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  backdrop-filter: blur(10px);
+}
+.tools button {
+  width: 38px;
+  height: 38px;
+  font-size: 20px;
+}

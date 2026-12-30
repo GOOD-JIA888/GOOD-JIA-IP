@@ -1,0 +1,350 @@
+:root,
+html[data-theme="dark"] {
+  --bg: #0a0c0f;
+  --ink: #eef1f5;
+  --accent: #c8d4e3;
+  --line: #2a2e34;
+  --muted: #959da8;
+  --subtle: #afb6c0;
+  color-scheme: dark;
+}
+html[data-theme="light"] {
+  --bg: #e9ecf0;
+  --ink: #121519;
+  --accent: #354352;
+  --line: #c5cbd1;
+  --muted: #535d69;
+  --subtle: #434b53;
+  color-scheme: light;
+}
+header {
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  backdrop-filter: blur(22px) saturate(0.65);
+}
+header nav,
+header .tools,
+.studies,
+.turn,
+.card small,
+.folio-id,
+.case aside {
+  font:
+    450 12px/1.4 var(--font-geist-mono),
+    monospace;
+}
+header nav {
+  letter-spacing: -0.025em;
+}
+.hero {
+  isolation: isolate;
+  min-height: clamp(530px, 48vw, 904px);
+}
+.hero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, var(--line) 1px, transparent 1px),
+    linear-gradient(var(--line) 1px, transparent 1px);
+  background-size: clamp(40px, 4vw, 76px) clamp(40px, 4vw, 76px);
+  mask-image: radial-gradient(ellipse 56% 68% at 73% 46%, black, transparent);
+  opacity: 0.55;
+}
+.hero h1.big {
+  font-weight: 530;
+  letter-spacing: -0.078em;
+  margin-block: 0.23em 0.24em;
+  background: linear-gradient(
+    174deg,
+    #fff 20%,
+    #dde2e8 49%,
+    #939ba6 82%,
+    #fafafa
+  );
+  background-clip: text;
+  color: transparent;
+}
+[data-theme="light"] .hero h1.big {
+  background: none;
+  color: var(--ink);
+}
+.hero .intro em {
+  font: inherit;
+  color: var(--muted);
+}
+.hero > div > p {
+  font-weight: 350;
+  color: var(--muted);
+}
+.hero .micro,
+.turn,
+.studies {
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.065em;
+}
+.hero .micro i {
+  background: var(--ink);
+  box-shadow: 0 0 10px #c9e2ff96;
+}
+.alloy {
+  position: absolute;
+  right: 0;
+  top: 44%;
+  translate: 0 -50%;
+  width: min(48%, 810px);
+  aspect-ratio: 1;
+  margin: 0;
+  animation: focus-in 0.75s var(--ease);
+}
+.alloy canvas,
+.alloy img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.alloy canvas {
+  cursor: grab;
+  touch-action: pan-y;
+}
+.alloy canvas:active {
+  cursor: grabbing;
+}
+.live img {
+  visibility: hidden;
+}
+.alloy:before,
+.alloy:after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  background:
+    linear-gradient(var(--muted), var(--muted)) center/100% 1px no-repeat,
+    linear-gradient(var(--muted), var(--muted)) center/1px 100% no-repeat;
+  opacity: 0.65;
+  pointer-events: none;
+}
+.alloy:after {
+  right: 0;
+}
+.studies,
+.turn {
+  position: absolute;
+  bottom: clamp(18px, 1.9vw, 36px);
+  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.studies button {
+  font: inherit;
+  text-transform: inherit;
+  padding: 9px 0;
+  letter-spacing: inherit;
+  transition: color 0.2s;
+}
+.studies button[aria-pressed="true"],
+.studies button:hover {
+  color: var(--ink);
+}
+.studies button[aria-pressed="true"] {
+  box-shadow: inset 0 -1px;
+}
+.turn {
+  right: 0;
+}
+.title h2,
+.inner h1.big,
+footer .big {
+  font-weight: 450;
+  letter-spacing: -0.065em;
+}
+.card .cover {
+  filter: grayscale(1);
+  transition: filter 0.55s var(--ease);
+}
+.card:is(:hover, :focus-visible) .cover {
+  filter: none;
+}
+footer {
+  background: radial-gradient(ellipse at 48% 110%, #869fc719, transparent 68%);
+}
+::selection {
+  background: var(--ink);
+  color: var(--bg);
+}
+@keyframes focus-in {
+  from {
+    opacity: 0;
+    scale: 0.94;
+    filter: blur(8px);
+  }
+}
+@media (hover: none) {
+  .card .cover {
+    filter: grayscale(0.25);
+  }
+}
+@media (max-width: 900px) {
+  .hero .micro,
+  .studies,
+  .turn {
+    font-size: 9px;
+  }
+  .studies {
+    gap: 10px;
+  }
+}
+@media (max-width: 650px) {
+  .hero {
+    padding: 34px 0 54px;
+    min-height: 0;
+  }
+  .hero:before {
+    mask-image: radial-gradient(ellipse 68% 44% at 50% 65%, black, transparent);
+  }
+  .hero h1.big {
+    font-size: 18vw;
+  }
+  .alloy {
+    position: relative;
+    translate: none;
+    top: auto;
+    width: min(88%, 405px);
+    margin: -12px auto 0;
+  }
+  .hero .studies {
+    left: auto;
+    right: 0;
+    top: 34px;
+    transform: none;
+    height: 16px;
+  }
+  .turn {
+    bottom: 10px;
+  }
+  .hero .art.palette {
+    margin: 26px auto 16px;
+  }
+  header .tools {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .alloy {
+    animation: none;
+  }
+}
+
+.hero .jiaStage{position:absolute;right:0;top:3%;width:48%;height:82%;margin:0}
+.hero .studies{left:72%;transform:translateX(-50%);z-index:3}
+@media(max-width:960px){.hero .turn{display:none}}
+@media(max-width:650px){
+.hero .jiaStage{position:relative;top:auto;width:100%;height:clamp(360px,104vw,500px);margin:24px auto 0}
+.hero .studies{position:relative;top:auto;left:auto;right:auto;transform:none;bottom:auto;height:auto;justify-content:center;margin-top:10px;gap:20px;grid-column:1/-1}
+}
+
+/* Warm typography and fine brass accents on the opening composition. */
+.hero {
+  --ink: #f6ecd9;
+  --muted: #b9afa1;
+  --subtle: #c6bdae;
+  --brass: #e4b779;
+  --line: #413831;
+  color: var(--ink);
+}
+.hero::before{
+  opacity:.38;
+}
+.hero h1.big{
+  background-image:linear-gradient(172deg,#fff9ef 20%,#f4e6cd 56%,#cca878 93%);
+  background-clip:text;
+}
+.hero .nameplate .period,.hero .intro em,.hero .studies button[aria-pressed="true"]{
+  color:var(--brass);
+}
+.hero .intro em{
+  font:italic 1.09em/1.12 "Instrument Serif",serif;
+  letter-spacing:-.012em;
+}
+html[lang="zh"] .hero .intro em {font:inherit}
+.hero .intro {line-height:1.2;letter-spacing:-.036em}
+.hero > div > p {font-weight:400;line-height:1.5}
+.hero .micro:not(.down){color:var(--brass);letter-spacing:.11em}
+.hero .micro i{background:var(--brass);box-shadow:0 0 11px #f5b55d88}
+.hero .studies,.hero .turn,.hero .micro{font-size:12px}
+.hero .turn{letter-spacing:.035em;text-transform:none}
+[data-theme="light"] .hero {
+  --ink:#2e241e;
+  --brass:#895225;
+  --muted:#655548;
+  --line:#cdbdac;
+}
+@media(min-width:961px) and (max-width:1350px){
+  .hero .turn{max-width:14%;white-space:normal;text-align:right;line-height:1.3}
+}
+
+/* Let the navigation scroll with the opening composition. */
+.home > header,
+.home > header.hide:not(:focus-within) {
+  position:relative;
+  inset:auto;
+  background:transparent;
+  backdrop-filter:none;
+  transform:none;
+  color:#efe6d6;
+}
+.home > header .row{width:100%;border:0}
+.home > header nav a,.home > header .tools{font-size:14px}
+.home > header nav a:hover,.home > header .tools a:hover{color:#edc387}
+.home > main[data-page="home"]{padding-top:clamp(22px,2.5vw,46px)}
+[data-theme="light"] .home > header{color:#31261e}
+[data-theme="light"] .home > header a:hover{color:#7f4516}
+@media(max-width:650px){
+  .home > main[data-page="home"]{padding-top:0}
+  .home > header .row{height:68px}
+  .home > header .tools{font-size:13px}
+}
+
+.home > main[data-page="home"]{padding-top:0}
+.hero.opening{min-height:clamp(620px,calc(100svh - 96px),min(63vw,1100px));padding:32px 0 100px;align-items:center}
+.hero.opening:before{opacity:.24}
+.hero.opening .jiaStage{width:56%;height:calc(100% - 78px);top:0;right:-1%}
+.opening h1.big.nameplate{display:block;font-size:min(12.4vw,21vh,226px);line-height:.85;font-weight:580;letter-spacing:-.059em;color:var(--ink);background:none;margin:.19em 0 .29em -.048em;padding-right:.12em}
+.opening .firstName{display:block}
+.opening .nameplate em{font:italic 1.13em/.84 "Instrument Serif",serif;letter-spacing:-.024em;color:var(--brass)}
+.opening .nameplate .name-dash{display:inline-block;vertical-align:middle;width:1.37em;height:.027em;background:var(--brass);margin:0 .12em .13em .08em;color:transparent;overflow:hidden}
+.opening .period{font-size:.7em}
+.hero.opening .intro{font-size:clamp(22px,2.06vw,40px)}
+.hero.opening>div>p{font-size:clamp(15px,1.18vw,22px);margin-top:1em;color:var(--muted)}
+.opening .studies,.opening .turn,.opening .down{bottom:19px;height:32px;max-width:none}
+.opening .studies{left:50%;gap:2.4vw}
+.opening .turn{gap:10px;white-space:nowrap}
+.opening .turn:before{content:"";width:12px;height:18px;border:1px solid;border-radius:9px;background:linear-gradient(currentColor,currentColor) center 4px/1px 5px no-repeat}
+.opening:after{content:"";position:absolute;bottom:70px;left:0;right:0;height:1px;background:var(--line)}
+@media(max-width:960px){.hero.opening{min-height:clamp(540px,74vw,660px)}.opening .studies{left:72%}}
+@media(max-width:650px){
+.hero.opening{padding:24px 0 0;min-height:0}
+.opening h1.big.nameplate{font-size:17vw;white-space:nowrap;margin:.29em 0 .32em -.04em}
+.opening .firstName{display:inline}
+.opening .nameplate .name-dash{width:.61em;margin-inline:.15em}
+.hero.opening .intro{font-size:4.65vw;white-space:nowrap}
+.opening .intro br{display:none}
+.opening .intro em{margin-left:.26em}
+.hero.opening>div>p{font-size:14px;margin-top:10px}
+.hero.opening .jiaStage{width:100%;height:clamp(350px,110vw,542px);right:auto;margin:12px auto}
+.opening .studies{left:auto;bottom:auto;gap:9vw;margin:16px auto 0}
+.opening:after{bottom:48px}
+.opening .micro{font-size:10px}
+}
+@media(max-width:650px){
+  .hero.opening .down{display:none}
+  .opening .studies{width:100%;height:48px;margin:0 auto}
+  .opening h1.big.nameplate{font-size:17.6vw}
+}

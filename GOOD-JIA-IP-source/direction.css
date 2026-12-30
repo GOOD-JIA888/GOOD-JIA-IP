@@ -1,0 +1,621 @@
+/* Ink, warm paper, and the brass of the opening portrait. */
+html[data-theme="dark"],
+:root {
+  --bg: #0e0e0d;
+  --ink: #f5f1e8;
+  --line: #34332f;
+  --subtle: #bdb9b0;
+  --muted: #aaa69f;
+  --accent: #e6b978;
+  --section: clamp(96px, 11vw, 194px);
+  --caption: clamp(0.75rem, 0.9vw, 0.94rem);
+  --section-type: clamp(3rem, 6.4vw, 7.4rem);
+}
+html[data-theme="light"] {
+  --bg: #faf9f6;
+  --ink: #1c1b19;
+  --line: #d9d6ce;
+  --subtle: #585550;
+  --muted: #655f56;
+  --accent: #884918;
+}
+header nav,
+header .tools {
+  font-size: 0.875rem;
+}
+header a[aria-current="page"],
+.title > a,
+.resume,
+.play > a,
+.missing a {
+  color: var(--accent);
+}
+main h1,
+main h2,
+main h3 {
+  font-weight: 490;
+  letter-spacing: -0.055em;
+}
+html[lang="en"]
+  :is(.title, .play, .about, .contact, footer)
+  :is(h1, h2, .big)
+  em {
+  font:
+    italic 1.1em/0.95 "Instrument Serif",
+    serif;
+  letter-spacing: -0.035em;
+}
+html[lang="zh"] :is(.title, .play, .about, .contact, footer) em {
+  font-style: normal;
+}
+html[lang="zh"] main p {
+  line-height: 1.7;
+}
+main :is(.title, .about, .play, .contact) em,
+.studio h2 em,
+footer .big em {
+  color: var(--accent);
+}
+main p {
+  text-wrap: pretty;
+}
+.hero.opening {
+  --accent: var(--brass);
+}
+.hero.opening:before {
+  display: none;
+}
+.hero.opening .micro,
+.hero.opening .studies {
+  font-size: 0.8125rem;
+}
+.hero.opening > div > p {
+  font-size: clamp(1rem, 1.22vw, 1.375rem);
+  line-height: 1.44;
+}
+.hero.opening h1.nameplate {
+  letter-spacing: -0.064em;
+}
+.hero.opening .nameplate .name-dash {
+  height: 0.022em;
+  width: 1.3em;
+  margin-inline: 0.09em 0.18em;
+}
+.hero.opening .turn {
+  font-size: 0.8125rem;
+}
+.hero.opening:after {
+  display: none;
+}
+.home #selected {
+  margin-top: clamp(56px, 7vw, 134px);
+}
+.home #selected .title {
+  border: 0;
+  padding-top: 0;
+}
+.title h2 {
+  font-size: var(--section-type);
+  gap: 0.15em;
+}
+.title .index-count {
+  font: 400 var(--caption) var(--font-geist-mono);
+  letter-spacing: 0;
+}
+.title > a {
+  font-size: 1rem;
+}
+.title,
+.inner .title {
+  align-items: baseline;
+}
+.filters {
+  font-size: 0.9375rem;
+}
+.filters select {
+  background-color: var(--bg);
+  border: 0;
+  border-radius: 0;
+}
+.filters button[aria-pressed="true"],
+.filters button:hover {
+  color: var(--accent);
+}
+.card .cover {
+  filter: none;
+}
+.card h3 {
+  font-size: clamp(2rem, 3.2vw, 3.75rem);
+  font-weight: 480;
+  margin: 18px 0 8px;
+}
+.gallery .card small,
+.home #selected .card:not(:first-child) small {
+  font-size: var(--caption);
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+.gallery .card p,
+.home #selected .card:not(:first-child) p {
+  font-size: clamp(1rem, 1.2vw, 1.25rem);
+  line-height: 1.4;
+  margin-top: 7px;
+}
+.inner .gallery.mode0 {
+  gap: clamp(70px, 7vw, 124px) 5vw;
+}
+.inner .mode0 .card:nth-child(n) {
+  grid-column: span 6;
+  margin-top: 0;
+}
+.inner .mode0 .card:nth-child(even) {
+  margin-top: clamp(48px, 7vw, 134px);
+}
+.gallery:not(.mode1) .card:nth-child(n) .cover {
+  aspect-ratio: 1;
+}
+.inner .mode0 .card:is([href*="/forma/"], [href*="/plane/"]) .cover {
+  aspect-ratio: 1.27;
+}
+.inner .mode2 .card {
+  max-width: 680px;
+}
+.inner .mode1 h3 {
+  font-size: clamp(2.25rem, 4.6vw, 5rem);
+  margin: 0;
+}
+.home #selected .gallery {
+  align-items: start;
+  row-gap: clamp(32px, 3vw, 66px);
+}
+.home #selected .card:first-child .cover {
+  aspect-ratio: 1;
+}
+.home #selected .card:not(:first-child) {
+  align-self: center;
+}
+.home main > section.studio {
+  background: none;
+  padding: 0;
+  grid-template-rows: 1.32fr 1fr;
+  column-gap: 5%;
+}
+.studio-intro {
+  align-self: end;
+}
+.studio figure {
+  justify-self: center;
+  max-width: min(39vw, 630px);
+}
+.studio .art-views {
+  align-self: start;
+}
+.studio-intro p {
+  max-width: 29ch;
+}
+.studio .art-views button:not([aria-pressed="true"]) {
+  opacity: 0.72;
+}
+.studio .art-views button:hover {
+  opacity: 1;
+}
+.studio figcaption {
+  color: var(--subtle);
+}
+/* A case opens as a spread. Preserve every edge of the original artwork. */
+.inner main[data-detail][data-page="work"] {
+  padding-top: clamp(96px, 7.8vw, 155px);
+}
+.case-lead {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5vw;
+  align-items: center;
+  margin-bottom: var(--section);
+}
+.case-lead .banner {
+  margin: 0;
+  max-width: 700px;
+  width: 100%;
+  justify-self: end;
+}
+.case-lead .banner:not(.plate) .zoom .asset {
+  aspect-ratio: 1;
+}
+.case-lead .case-heading {
+  display: block;
+}
+.case-heading h1 {
+  font-size: min(10.8vw, 12rem);
+  line-height: 1.06;
+  letter-spacing: -0.067em;
+  margin-left: -0.05em;
+}
+.case-heading > div {
+  margin-top: 2.5vw;
+  max-width: 36ch;
+  padding: 0;
+}
+.case-heading small,
+.case section h2,
+.about article h3,
+.essay small {
+  font: 450 var(--caption)/1.5 var(--font-geist-mono);
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+.case-heading p {
+  font-size: clamp(1.4rem, 2.3vw, 2.6rem);
+  line-height: 1.14;
+}
+.case-heading .challenge p {
+  font-size: var(--body);
+  letter-spacing: -0.015em;
+  color: var(--subtle);
+}
+.case-heading .challenge small {
+  color: color-mix(in srgb, var(--project) 60%, var(--ink));
+}
+.case article section h2 {
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+.case section h2 small {
+  display: none;
+}
+.case article p {
+  max-width: 44ch;
+}
+.case article #s8:not(:has(video)) .zoom {
+  max-width: 600px;
+}
+.case article .next-case {
+  margin: 6vw 0 0;
+  font-weight: 460;
+}
+.case article .next-case small {
+  color: var(--accent);
+  letter-spacing: 0.05em;
+}
+.case aside a {
+  font-size: 0.875rem;
+}
+.case article #s3 p {
+  color: var(--ink);
+}
+/* The portrait, the test object and the essay each lead their page. */
+.about .photos img {
+  border-width: 5px;
+  box-shadow: 0 3px 14px #0002;
+}
+.about .photos em {
+  color: var(--accent);
+  right: 8%;
+  bottom: 3%;
+}
+.about article h3 {
+  margin: 2.8rem 0 0.8rem;
+  color: var(--accent);
+}
+.about article > p:first-of-type {
+  font-size: clamp(1.6rem, 2.75vw, 3.15rem);
+  line-height: 1.17;
+  margin: 2rem 0 1.35rem;
+  letter-spacing: -0.035em;
+}
+.about article > p:not(:first-of-type) {
+  color: var(--subtle);
+}
+.about article .resume {
+  display: inline-block;
+  margin-top: 1.5rem;
+}
+.labs {
+  gap: clamp(46px, 5vw, 86px) var(--gutter);
+  margin-top: 3.4vw;
+}
+.lab {
+  background: color-mix(in srgb, var(--ink) 5%, var(--bg));
+}
+.lab.experiment-1 {
+  background: var(--ink);
+  color: var(--bg);
+}
+.lab.experiment-1 input {
+  accent-color: var(--bg);
+  width: 36%;
+  cursor: ew-resize;
+}
+.lab.experiment-3 {
+  color: var(--ink);
+  background: none;
+}
+.lab.experiment-3 button:nth-child(2) {
+  color: var(--accent);
+}
+.lab .mag {
+  background: var(--accent);
+  color: var(--bg);
+}
+.labs h3 {
+  font-weight: 480;
+  margin: 18px 0 0;
+}
+.play:has(.solo) h1 {
+  font-size: clamp(2.5rem, 6vw, 7rem);
+  margin: 2.5vw 0;
+}
+.solo .lab {
+  height: clamp(320px, 47svh, 620px);
+}
+.solo .lab strong {
+  font-size: min(20vw, 28svh);
+}
+.solo p {
+  margin-top: 1.5rem;
+  max-width: 58ch;
+  color: var(--subtle);
+}
+.inner main[data-page="notes"] h1 {
+  font: 450 1rem var(--font-geist-mono);
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+.essay {
+  grid-template-columns: 1.28fr 1fr;
+  margin-top: clamp(40px, 4vw, 88px);
+}
+.essay article h2 {
+  font-size: clamp(3.3rem, 6.7vw, 7.4rem);
+  max-width: 12ch;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  margin: 24px 0 32px;
+}
+.essay article p {
+  max-width: 40ch;
+  line-height: 1.6;
+}
+.essay .lab {
+  aspect-ratio: 1;
+  height: auto;
+  border-radius: 0;
+}
+.contact .micro i {
+  background: var(--accent);
+}
+.contact h1 {
+  font-size: min(19vw, 350px);
+  font-weight: 480;
+  margin: 0.18em 0 0.24em -0.05em;
+}
+.contact .row > a {
+  font-size: clamp(1.5rem, 3.5vw, 4rem);
+}
+.missing h1 b,
+.contact h1 b {
+  color: var(--accent);
+}
+footer {
+  background: none;
+}
+footer .big {
+  display: block;
+  font-size: clamp(5rem, 13vw, 15rem);
+  line-height: 1.12;
+  letter-spacing: -0.065em;
+  width: fit-content;
+}
+footer .row {
+  padding-top: 0;
+  border-top: 0;
+}
+footer small {
+  font-size: 0.75rem;
+}
+.wrap:has(.contact) footer {
+  margin-top: 5vw;
+}
+@media (max-width: 950px) {
+  .inner #selected .title {
+    display: block;
+  }
+  .filters {
+    justify-content: start;
+    margin-top: 1.5rem;
+    gap: 20px;
+  }
+  .home #selected .card:first-child {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    column-gap: 5vw;
+    align-content: center;
+  }
+  .home #selected .card:first-child .cover {
+    grid-row: 1/4;
+  }
+  .home #selected .card:first-child h3 {
+    align-self: end;
+  }
+  .home #selected .card:first-child small {
+    align-self: center;
+  }
+  .home #selected .card:first-child p {
+    align-self: start;
+  }
+  .inner .mode0 .card:nth-child(even) {
+    margin-top: 3rem;
+  }
+  .hero.opening .nameplate {
+    font-size: 12vw;
+  }
+}
+@media (max-width: 650px) {
+  .home > header .tools,
+  header .tools {
+    font-size: 0.8125rem;
+  }
+  .hero.opening .nameplate .name-dash {
+    width: 0.55em;
+    margin-inline: 0.13em;
+  }
+  .hero.opening h1.big.nameplate {
+    font-size: 17.7vw;
+  }
+  .hero.opening .micro:not(.down) {
+    font-size: 0.75rem;
+  }
+  .hero.opening .intro {
+    font-size: 4.55vw;
+  }
+  .hero.opening > div > p {
+    font-size: 1rem;
+  }
+  .hero.opening .studies {
+    gap: 8vw;
+  }
+  .hero.opening .jiaStage {
+    height: clamp(320px, 105vw, 500px);
+  }
+  .home #selected .title {
+    align-items: baseline;
+  }
+  .title h2 {
+    font-size: 9vw;
+  }
+  .title .index-count {
+    font-size: 0.75rem;
+  }
+  .title > a {
+    font-size: 0.875rem;
+  }
+  .filters {
+    gap: 6px 14px;
+    font-size: 0.875rem;
+  }
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    column-gap: clamp(15px, 6vw, 36px);
+    justify-items: start;
+  }
+  .filters :is(button, select) {
+    min-height: 44px;
+  }
+  .hero.opening .intro em {
+    white-space: nowrap;
+  }
+  html[lang="zh"] .hero.opening .intro {
+    letter-spacing: 0;
+  }
+  .home #selected .card:first-child .cover {
+    aspect-ratio: 1;
+  }
+  .contact {
+    padding: 8vh 0 12vh;
+  }
+  .contact h1 {
+    font-size: 21vw;
+  }
+  .case aside {
+    mask-image: linear-gradient(to left, transparent, #000 8%);
+    padding-right: 10%;
+  }
+  .home #selected .gallery {
+    gap: 56px;
+  }
+  .home #selected .card:nth-child(n) {
+    display: block;
+    width: 100%;
+    margin: 0;
+  }
+  .home #selected .card:nth-child(n) h3 {
+    margin: 16px 0 6px;
+    font-size: 2rem;
+  }
+  .home #selected .card[href*="/forma/"] .cover {
+    aspect-ratio: 1.28;
+  }
+  .inner .mode0 .card:nth-child(n) {
+    margin-top: 0;
+  }
+  .inner .mode1 h3 {
+    margin-bottom: 8px;
+  }
+  .inner .mode2 .card {
+    width: 100%;
+  }
+  .studio figure {
+    max-width: 100%;
+  }
+  .studio-intro {
+    width: 100%;
+  }
+  .studio .art-views {
+    align-self: stretch;
+  }
+  .studio h2 {
+    font-size: 11vw;
+  }
+  .case-lead {
+    display: block;
+    margin-bottom: 2rem;
+  }
+  .case-heading h1 {
+    font-size: 19vw;
+  }
+  .case-heading > div {
+    margin: 1.1rem 0;
+  }
+  .case-heading .challenge {
+    margin-bottom: 1.6rem;
+  }
+  .case-lead .banner {
+    margin-top: 2rem;
+  }
+  .inner main[data-detail][data-page="work"] > .row {
+    margin-bottom: 20px;
+  }
+  .play h1 {
+    font-size: 15vw;
+  }
+  .play:has(.solo) h1 {
+    margin: 24px 0;
+  }
+  .lab {
+    height: 75vw;
+  }
+  .lab.experiment-1 strong {
+    font-size: 22vw;
+  }
+  .labs h3 {
+    margin-top: 12px;
+    font-size: 1.6rem;
+  }
+  .labs > div {
+    margin-top: 44px;
+  }
+  .essay article h2 {
+    font-size: 13vw;
+  }
+  .essay .lab {
+    aspect-ratio: 1.23;
+  }
+  .contact .row {
+    display: block;
+  }
+  .contact .row p {
+    margin-top: 10px;
+  }
+  footer .big {
+    font-size: 19vw;
+  }
+  footer .row {
+    gap: 16px;
+  }
+}
+html[lang="zh"] .essay article h2 {
+  max-width: 5em;
+  line-height: 1.18;
+}

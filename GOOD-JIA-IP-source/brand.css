@@ -1,0 +1,244 @@
+.gj {
+  display: inline-block;
+  width: 1.14em;
+  height: 1.14em;
+  vertical-align: middle;
+  color: var(--accent);
+  overflow: visible;
+}
+.logo .gj {
+  transition: rotate var(--response) var(--snap);
+}
+.logo:hover .gj {
+  rotate: -12deg;
+}
+.folio-id {
+  font-weight: 550;
+  color: var(--ink);
+  letter-spacing: -0.025em;
+}
+.folio-id span {
+  display: inline-block;
+  color: var(--accent);
+  margin: 0 0.13em;
+  transition: scale var(--quick);
+}
+.card:hover .folio-id span {
+  scale: 1.25 1;
+}
+.nameplate .period {
+  position: relative;
+  line-height: inherit;
+  letter-spacing: inherit;
+  color: var(--accent);
+  margin-left: 0.025em;
+}
+.nameplate .period::after {
+  content: "";
+  position: absolute;
+  inset: 58% -0.08em 0;
+}
+.nameplate .period:focus-visible {
+  outline-offset: -0.02em;
+}
+.nameplate .eye {
+  position: relative;
+}
+.eye::after {
+  position: absolute;
+  content: "";
+  width: 0.135em;
+  aspect-ratio: 1;
+  background: var(--ink);
+  border-radius: 50%;
+  left: 54%;
+  top: 51%;
+  translate: -50% -50%;
+  scale: 0;
+  transition:
+    scale var(--response) var(--snap),
+    transform var(--quick) var(--ease);
+}
+[data-awake="true"] .eye::after {
+  scale: 1;
+  transform: translate(var(--gx, 0.035em), var(--gy, 0));
+}
+.palette .blueprint {
+  position: absolute;
+  left: 52.38%;
+  top: 48.4%;
+  translate: -50% -50%;
+  width: 26%;
+  aspect-ratio: 1.25;
+  z-index: 2;
+  color: var(--ink);
+}
+.palette .code-mark {
+  transform-origin: 330px 242px;
+  transition:
+    scale var(--response) var(--snap),
+    opacity var(--quick);
+}
+.palette:has(.blueprint:hover) .code-mark {
+  scale: 1.1;
+}
+.palette[data-draft="true"] .code-mark {
+  opacity: 0;
+}
+.palette[data-draft="true"] .skill-stage {
+  visibility: hidden;
+}
+.palette[data-draft="true"] .field::before {
+  opacity: 0.32;
+}
+.palette .blueprint svg {
+  stroke: currentColor;
+}
+.colophon,
+.signature,
+.signature button span {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.colophon {
+  justify-content: space-between;
+  margin-top: 24px;
+}
+.signature button span {
+  gap: 8px;
+  white-space: nowrap;
+  padding: 8px 0;
+}
+.signature .gj {
+  width: 34px;
+  height: 34px;
+}
+.signature button small {
+  font: 500 11px var(--font-geist-mono);
+  opacity: 1;
+}
+.signature .imprint {
+  color: var(--accent);
+  rotate: -7deg;
+}
+.signature em {
+  font:
+    italic clamp(22px, 2vw, 32px)/1.15 "Instrument Serif",
+    serif;
+  color: var(--ink);
+  display: block;
+  text-align: right;
+}
+html[lang="zh"] .signature em {
+  font:
+    400 15px var(--font-geist-sans),
+    sans-serif;
+}
+.cursor .gj {
+  color: inherit;
+  display: block;
+  width: 19px;
+  height: 19px;
+  margin: 0 auto 3px;
+}
+.cursor {
+  height: 72px;
+  padding: 15px 0;
+  font: 500 11px/1.4 var(--font-geist-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+:is(.cover, .zoom, .light-image):has(.asset[data-state="pending"])::before {
+  width: 32px;
+  height: 32px;
+  left: 50%;
+  bottom: 50%;
+  translate: -50% 50%;
+  background: url("/icon.svg") center/contain no-repeat;
+  animation: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nameplate:has(.period:hover) .eye::after {
+    scale: 0.8;
+  }
+  [data-awake="true"] .eye:nth-child(2)::after {
+    animation: wink 0.6s 0.12s var(--ease);
+  }
+  .draft-path,
+  .logo:hover path {
+    stroke-dasharray: 1;
+    animation: draw-gj 0.72s var(--ease);
+  }
+  .signature .imprint {
+    animation: stamp 0.36s var(--ease);
+  }
+  .signature em {
+    animation: typeset 0.48s var(--ease);
+  }
+  :is(.cover, .zoom, .light-image):has(.asset[data-state="pending"])::before {
+    opacity: 0;
+    animation: proof 1.1s 0.22s var(--glide) alternate infinite;
+  }
+}
+@keyframes proof {
+  0% {
+    opacity: 0.18;
+    rotate: -12deg;
+  }
+  100% {
+    opacity: 1;
+    rotate: 0deg;
+  }
+}
+@keyframes draw-gj {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes wink {
+  0%,
+  100% {
+    scale: 1;
+  }
+  38%,
+  55% {
+    scale: 1.12 0.12;
+  }
+}
+@keyframes stamp {
+  from {
+    scale: 1.26;
+    rotate: 3deg;
+    opacity: 0.2;
+  }
+  58% {
+    scale: 0.91;
+    rotate: -9deg;
+  }
+  to {
+    scale: 1;
+    rotate: -7deg;
+    opacity: 1;
+  }
+}
+@media (max-width: 650px) {
+  .colophon {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .signature {
+    justify-content: space-between;
+    min-height: 66px;
+  }
+  .signature em {
+    text-align: left;
+  }
+  .signature .gj {
+    width: 30px;
+    height: 30px;
+  }
+}
